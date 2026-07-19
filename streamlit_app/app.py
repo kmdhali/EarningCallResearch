@@ -192,6 +192,23 @@ with st.sidebar:
     quarter = st.text_input("Quarter", placeholder="e.g. Q3 FY26", key="quarter_input")
 
     st.markdown("---")
+    st.markdown("### Learn the code")
+    try:
+        with open("/app/streamlit_app/tutorial.pdf", "rb") as _tut:
+            _tutorial_bytes = _tut.read()
+        st.download_button(
+            label="Download Beginner Tutorial (PDF)",
+            data=_tutorial_bytes,
+            file_name="earnings_call_insights_tutorial.pdf",
+            mime="application/pdf",
+            key="download-tutorial-btn",
+            use_container_width=True,
+        )
+        st.caption("A friendly, line-by-line walkthrough of the whole codebase.")
+    except FileNotFoundError:
+        st.caption("Tutorial PDF not found.")
+
+    st.markdown("---")
     st.markdown("### About")
     st.caption(
         "This is a proof-of-concept. The briefing is model-generated and should not be "
